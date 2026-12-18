@@ -442,6 +442,74 @@
       });
     }
 
+    /* ---------------- Short look around clips ---------------- */
+    document.querySelectorAll('.video-card').forEach(function (card) {
+      var video = card.querySelector('video');
+      var button = card.querySelector('.video-toggle');
+      if (!video || !button) return;
+      var clipTitle = video.getAttribute('aria-label') || 'venue clip';
+      var loaded = false;
+      var userPaused = false;
+
+      function setLabel(playing) {
+        button.textContent = playing ? 'Pause clip' : 'Play clip';
+        button.setAttribute('aria-label', (playing ? 'Pause clip: ' : 'Play clip: ') + clipTitle);
+      }
+      function load() {
+        if (loaded) return;
+        loaded = true;
+        var src = video.getAttribute('data-src');
+        if (src) {
+          video.setAttribute('src', src);
+          video.load();
+        }
+      }
+      function play() {
+        load();
+        video.muted = true;
+        var result = video.play();
+        if (result && result.catch) result.catch(function () { setLabel(false); });
+        setLabel(true);
+      }
+      function pause() {
+        video.pause();
+        setLabel(false);
+      }
+      function toggle() {
+        if (video.paused) { userPaused = false; play(); }
+        else { userPaused = true; pause(); }
+      }
+
+      button.addEventListener('click', toggle);
+      video.addEventListener('click', toggle);
+      video.addEventListener('pause', function () { setLabel(false); });
+      video.addEventListener('play', function () { setLabel(true); });
+
+      if ('IntersectionObserver' in window) {
+        var canAuto = !reduced;
+        var near = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            near.unobserve(entry.target);
+            load();
+            if (canAuto) play();
+          });
+        }, { rootMargin: '220px 0px' });
+        near.observe(card);
+
+        if (canAuto) {
+          var visibility = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (!loaded) return;
+              if (!entry.isIntersecting) video.pause();
+              else if (!userPaused) play();
+            });
+          }, { threshold: 0.35 });
+          visibility.observe(card);
+        }
+      }
+    });
+
     /* ---------------- Celebration CTA → preselect event ---------------- */
     document.querySelectorAll('[data-event]').forEach(function (link) {
       link.addEventListener('click', function () {
@@ -495,6 +563,168 @@
           'Approx. guests: ' + (v('guests') || 'Not sure yet') + '\n' +
           'Message: ' + (v('message') || '—');
         window.open('https://wa.me/919792675001?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+      });
+    }
+
+    /* ---------------- Contact page enquiry form → WhatsApp ---------------- */
+    var contactForm = document.querySelector('[data-enquiry-form]');
+    if (contactForm) {
+      var cStatus = contactForm.querySelector('[data-form-status]');
+      var cFallback = contactForm.querySelector('[data-form-fallback]');
+      var cSubmit = contactForm.querySelector('button[type="submit"]');
+      var cFields = {
+        name: contactForm.elements['name'],
+        phone: contactForm.elements['phone'],
+        eventType: contactForm.elements['eventType'],
+        date: contactForm.elements['date'],
+        guests: contactForm.elements['guests'],
+        notes: contactForm.elements['notes']
+      };
+      var waNumber = '919792675001';
+
+      /* Preselect the event type from ?event= links */
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var ev = params.get('event');
+        if (ev && cFields.eventType) {
+          var hasOption = Array.prototype.some.call(cFields.eventType.options, function (opt) {
+            return opt.value === ev;
+          });
+          if (hasOption) cFields.eventType.value = ev;
+        }
+      } catch (err) { /* older browsers */ }
+
+      function cErrorEl(input) {
+        var id = input.getAttribute('aria-describedby');
+        return id ? document.getElementById(id) : null;
+      }
+      function cSetError(input, message) {
+        var field = input.closest('.field');
+        var el = cErrorEl(input);
+        if (el) el.textContent = message || '';
+        if (field) field.classList.toggle('invalid', !!message);
+        if (message) input.setAttribute('aria-invalid', 'true');
+        else input.removeAttribute('aria-invalid');
+      }
+      function cDigits(value) {
+        return String(value || '').replace(/\D/g, '');
+      }
+
+      Object.keys(cFields).forEach(function (key) {
+        var input = cFields[key];
+        if (!input) return;
+        var clear = function () { cSetError(input, ''); };
+        input.addEventListener('input', clear);
+        input.addEventListener('change', clear);
+      });
+
+      contactForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (cStatus) cStatus.textContent = '';
+        if (cFallback) cFallback.hidden = true;
+
+        /* Honeypot: silently drop bot submissions */
+        var honeypot = contactForm.elements['company'];
+        if (honeypot && honeypot.value.trim() !== '') return;
+
+        var today = new Date();
+        today.setHours(0, 0, 0, 0);
+        var firstInvalid = null;
+        var phoneDigits = '';
+
+        function check(input, message) {
+          if (!input) return;
+          cSetError(input, message);
+          if (message && !firstInvalid) firstInvalid = input;
+        }
+
+        if (cFields.name) {
+          var nameVal = cFields.name.value.trim();
+          var nameMsg = '';
+          if (nameVal.length < 2) nameMsg = 'Please tell us your name.';
+          else if (nameVal.length > 80) nameMsg = 'Please keep your name under 80 characters.';
+          check(cFields.name, nameMsg);
+        }
+
+        if (cFields.phone) {
+          var pd = cDigits(cFields.phone.value);
+          if (pd.length === 12 && pd.indexOf('91') === 0) pd = pd.slice(2);
+          if (pd.length === 11 && pd.indexOf('0') === 0) pd = pd.slice(1);
+          phoneDigits = pd;
+          var phoneMsg = '';
+          if (!pd) phoneMsg = 'Please enter your phone number.';
+          else if (!/^[6-9]\d{9}$/.test(pd)) phoneMsg = 'Enter a 10-digit Indian mobile number, e.g. 98765 43210.';
+          check(cFields.phone, phoneMsg);
+        }
+
+        if (cFields.eventType) {
+          check(cFields.eventType, cFields.eventType.value ? '' : 'Please choose the type of event.');
+        }
+
+        if (cFields.date) {
+          var dateMsg = '';
+          var dv = cFields.date.value;
+          if (dv) {
+            var chosen = new Date(dv + 'T00:00:00');
+            if (isNaN(chosen.getTime())) dateMsg = 'Please check the date.';
+            else if (chosen < today) dateMsg = 'Please pick today or a future date.';
+          }
+          check(cFields.date, dateMsg);
+        }
+
+        if (cFields.guests) {
+          var gv = cFields.guests.value.trim();
+          var guestsMsg = '';
+          if (gv && (!/^\d{1,5}$/.test(gv) || Number(gv) < 1)) {
+            guestsMsg = 'Please enter the number of guests as a whole number.';
+          }
+          check(cFields.guests, guestsMsg);
+        }
+
+        if (firstInvalid) {
+          if (cStatus) cStatus.textContent = 'Please check the highlighted fields and try again.';
+          firstInvalid.focus();
+          return;
+        }
+
+        var cName = cFields.name ? cFields.name.value.trim() : '';
+        var cEvent = cFields.eventType ? cFields.eventType.value : '';
+        var cDate = cFields.date ? cFields.date.value : '';
+        var cGuests = cFields.guests ? cFields.guests.value.trim() : '';
+        var cNotes = cFields.notes ? cFields.notes.value.trim() : '';
+        var cDateText = '';
+        if (cDate) {
+          try {
+            cDateText = new Date(cDate + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+          } catch (err) { cDateText = cDate; }
+        }
+
+        var cLines = [
+          'Hello SS Marriage Lawn,',
+          'I would like to enquire about a date for our celebration.',
+          '',
+          'Name: ' + cName,
+          'Phone: +91 ' + phoneDigits,
+          'Event: ' + cEvent,
+          cDateText ? 'Preferred date: ' + cDateText : 'Preferred date: Not decided yet',
+          cGuests ? 'Approx. guests: ' + cGuests : 'Approx. guests: Not sure yet',
+          cNotes ? 'Notes: ' + cNotes : ''
+        ].filter(function (line) { return line !== ''; });
+        var cUrl = 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(cLines.join('\n'));
+
+        if (cFallback) {
+          cFallback.setAttribute('href', cUrl);
+          cFallback.hidden = false;
+        }
+        if (cStatus) cStatus.textContent = 'Opening WhatsApp with your enquiry. Send the message there and we will reply as soon as we can.';
+        if (cSubmit) cSubmit.disabled = false;
+
+        var cWin = window.open(cUrl, '_blank', 'noopener');
+        if (cWin) {
+          try { cWin.opener = null; } catch (err) { /* ignore */ }
+        } else if (cStatus) {
+          cStatus.textContent = 'Your browser blocked the WhatsApp window. Tap the link below to open it.';
+        }
       });
     }
   }
