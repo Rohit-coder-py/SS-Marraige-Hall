@@ -513,12 +513,18 @@
     /* ---------------- Celebration CTA → preselect event ---------------- */
     document.querySelectorAll('[data-event]').forEach(function (link) {
       link.addEventListener('click', function () {
-        var sel = document.getElementById('event');
+        var sel = document.getElementById('eventType') || document.getElementById('event');
         if (!sel) return;
         var wanted = (link.getAttribute('data-event') || '').trim().toLowerCase();
+        var pick = null;
         Array.prototype.forEach.call(sel.options, function (opt) {
-          if (opt.textContent.trim().toLowerCase() === wanted) sel.value = opt.value;
+          var val = (opt.value || '').trim().toLowerCase();
+          var txt = (opt.textContent || '').trim().toLowerCase();
+          if (!val) return;
+          if (txt === wanted || val === wanted) pick = opt.value;
+          else if (val && wanted.indexOf(val) === 0) pick = opt.value;
         });
+        if (pick) sel.value = pick;
       });
     });
 
