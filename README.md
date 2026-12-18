@@ -1,36 +1,29 @@
 # SS Marriage Lawn — Website
 
-A responsive, SEO-ready static website for **SS Marriage Lawn**, Boknar, Post Gaura Upadhyay, Basti (UP 272124).
+A premium, single-page static website for **SS Marriage Lawn**, Boknar, Post Gaura Upadhyay, Basti (UP 272124).
 
 ## Pages
 | File | Purpose |
 |---|---|
-| `index.html` | Homepage: hero, stats, about, venue walkthrough, services, wedding flow, gallery preview, testimonial, journal, CTA |
-| `about.html` | Venue story + strengths |
-| `gallery.html` | Filterable photo gallery with lightbox |
-| `contact.html` | Enquiry form (opens WhatsApp), address, embedded Google Map |
+| `index.html` | Single-page experience: preloader, hero, stats, about, venue, services, celebrations (Haldi & Mehendi, Engagement & Sangeet, Wedding & Reception, Birthdays & Parties), gallery, testimonial, full enquiry form + Google Map, footer |
+| `about.html` | Redirects to `index.html#about` |
+| `gallery.html` | Redirects to `index.html#gallery` |
+| `contact.html` | Redirects to `index.html#contact` |
 | `privacy.html` | Privacy policy |
-| `blog/index.html` | Journal index + 3 articles |
+
+## Design & interactions
+- Royal typography: Cormorant Garamond, Pinyon Script and DM Sans (Google Fonts)
+- Deep burgundy, wine, ivory and gold palette
+- Premium intro loader, word-by-word heading reveals, scroll progress bar, parallax images, magnetic buttons, custom cursor, marquee ribbon, hover zooms
+- Gallery filters with keyboard-friendly lightbox
+- Celebration links pre-select the matching event in the enquiry form
+- Enquiry form opens WhatsApp with details pre-filled; nothing is stored on the site
+- Google Maps location: https://maps.app.goo.gl/uG757TCaVBgp1kgr9
 
 ## Placeholders to replace later
-- **"20XX"** — established year (appears in stats, about page, footer copyright). Search-and-replace all.
-- **"Sample image — replace anytime"** — dashed-gold frames mark photos you may swap with real event photos.
-- **Domain `ssmarriagelawn.in`** — used in canonical URLs, sitemap, robots.txt and Open Graph tags. Replace with your real domain before going live.
-- Testimonial text on the homepage — currently paraphrased from Google reviews; replace with a real review you have permission to quote.
-
-## Built-in SEO
-- Keyword-rich `<title>` and meta descriptions on every page
-- Open Graph + Twitter card tags, `theme-color`, canonical URLs, `lang="en-IN"`
-- JSON-LD structured data (EventVenue schema with address, geo coordinates, phone, rating)
-- `sitemap.xml`, `robots.txt`, descriptive alt text on all images, lazy loading
-
-## Responsive breakpoints
-- Desktop (full layout) → ≤900px (2-column grids) → ≤720px (mobile: hamburger menu, single column, swipeable venue walkthrough)
+- **"Last updated"** date in `privacy.html`.
+- **Domain `ssmarriagelawn.in`** — used in canonical URLs, sitemap, robots.txt and Open Graph tags. Replace with the real domain before going live.
+- Testimonial text — paraphrased from Google reviews; replace with a review you have permission to quote.
 
 ## Hosting
 Upload the whole folder as-is to any static host (Netlify, Vercel, Hostinger, cPanel). No build step needed.
-
-Before going live, also:
-1. Register the domain and replace `ssmarriagelawn.in` everywhere.
-2. Create/claim the Google Business Profile with the same name, address and phone.
-3. Submit the sitemap in Google Search Console.
