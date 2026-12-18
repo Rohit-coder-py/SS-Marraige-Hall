@@ -1,3 +1,14 @@
+Shiv Shakti marriage lawn 
+
+Boknar Post office gaura Upadhyay
+ 
+District-Basti
+
+
+272124
+
+Mobile 📱 9792675001 and 9506700545
+
 # Shiv Shakti Marriage Lawn (शिव शक्ति मैरेज लॉन)
 **Boknar, Basti district, Uttar Pradesh**
 Researched on 17 December 2026
