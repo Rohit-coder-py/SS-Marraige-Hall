@@ -1,5 +1,5 @@
 /* =========================================================
-   SS Marriage Lawn — premium site behaviour
+   SHIV SHAKTI MARRIAGE LAWN — premium site behaviour
    Loader · hero reveal · splits · parallax · scrollspy ·
    gallery filters + lightbox · WhatsApp enquiry · menu
    ========================================================= */
@@ -561,7 +561,7 @@
           return el ? el.value.trim() : '';
         };
         var msg =
-          'Hello SS Marriage Lawn!\n\n' +
+          'Hello SHIV SHAKTI MARRIAGE LAWN!\n\n' +
           'Name: ' + v('name') + '\n' +
           'Phone: ' + v('phone') + '\n' +
           'Event type: ' + v('event') + '\n' +
@@ -706,7 +706,7 @@
         }
 
         var cLines = [
-          'Hello SS Marriage Lawn,',
+          'Hello SHIV SHAKTI MARRIAGE LAWN,',
           'I would like to enquire about a date for our celebration.',
           '',
           'Name: ' + cName,

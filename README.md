@@ -1,6 +1,6 @@
-# SS Marriage Lawn — Website
+# SHIV SHAKTI MARRIAGE LAWN — Website
 
-A premium, single-page static website for **SS Marriage Lawn**, Boknar, Post Gaura Upadhyay, Basti (UP 272124).
+A premium, single-page static website for **SHIV SHAKTI MARRIAGE LAWN**, Boknar, Post Gaura Upadhyay, Basti (UP 272124).
 
 ## Pages
 | File | Purpose |
