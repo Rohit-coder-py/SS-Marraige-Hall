@@ -105,7 +105,7 @@
         '<button class="lightbox-btn lightbox-next" type="button" aria-label="Next photo">' +
           '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>' +
         '</button>' +
-        '<div class="lightbox-picture">' +
+        '<div class="lightbox-picture" hidden>' +
           '<picture>' +
             '<source type="image/avif" data-lb-srcset>' +
             '<img data-lb-img alt="" width="1280" height="850" decoding="async">' +
@@ -117,6 +117,7 @@
     body.appendChild(dialog);
 
     var img = qs('[data-lb-img]', dialog);
+    var pictureWrap = qs('.lightbox-picture', dialog);
     var source = qs('[data-lb-srcset]', dialog);
     var caption = qs('[data-lb-caption]', dialog);
     var count = qs('[data-lb-count]', dialog);
@@ -141,6 +142,7 @@
         img.removeAttribute('srcset');
         img.setAttribute('src', imgEl.currentSrc || imgEl.src);
       }
+      if (pictureWrap) pictureWrap.hidden = false;
       img.setAttribute('width', w);
       img.setAttribute('height', h);
       img.setAttribute('alt', imgEl ? imgEl.getAttribute('alt') || '' : '');

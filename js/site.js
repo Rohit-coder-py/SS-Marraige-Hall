@@ -332,7 +332,7 @@
         '<p class="post-meta"><span>' + esc(post.category) + '</span><span aria-hidden="true">·</span><span>' + esc(formatDate(post.date)) + '</span><span aria-hidden="true">·</span><span>' + esc(post.reading) + '</span></p>' +
         '<h3><a href="' + esc(base + post.url) + '">' + esc(post.title) + '</a></h3>' +
         '<p>' + esc(post.excerpt) + '</p>' +
-        '<a class="link-arrow" href="' + esc(base + post.url) + '" aria-label="Read: ' + esc(post.title) + '">Read the note</a>' +
+        '<a class="link-arrow" href="' + esc(base + post.url) + '">Read the note</a>' +
       '</div>' +
     '</article>';
   }

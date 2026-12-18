@@ -1591,6 +1591,14 @@ body[data-page="home"] .site-header {
   color: var(--accent);
   text-decoration-color: currentColor;
 }
+.info-item a.btn {
+  color: var(--ivory);
+  text-decoration: none;
+}
+.info-item a.btn:hover,
+.info-item a.btn:focus-visible {
+  color: var(--ivory);
+}
 .info-item p + p {
   margin-top: 0.15rem;
 }
