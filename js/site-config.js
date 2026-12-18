@@ -22,7 +22,9 @@
     name: 'SS Marriage Lawn',
     alternateName: 'Shiv Shakti Marriage Lawn',
     tagline: 'Marriage lawn & banquet hall in Boknar, Basti',
-    // Canonical domain. Change this ONE value if the connected domain differs.
+    // Canonical domain. Change this ONE value if the connected domain differs,
+    // then run `node tools/generate-seo.mjs` — it updates the domain in the
+    // static canonical / OG / schema tags and regenerates sitemap.xml + robots.txt.
     // TODO: confirm https://ssmarriagelawn.in is the domain connected on Netlify.
     siteUrl: 'https://ssmarriagelawn.in',
 
@@ -182,7 +184,7 @@
         coverWidth: 1280,
         coverHeight: 850,
         coverAlt: 'Evening walkway at SS Marriage Lawn, Basti',
-        ogImage: 'https://ssmarriagelawn.in/images/ss-marriage-lawn-basti-journal-guest-count-og.jpg'
+        ogImage: 'images/ss-marriage-lawn-basti-journal-guest-count-og.jpg'
       },
       {
         slug: 'outstation-guest-rooms-basti',
@@ -200,7 +202,7 @@
         coverWidth: 1280,
         coverHeight: 850,
         coverAlt: 'Illuminated garden walkway at SS Marriage Lawn, Basti',
-        ogImage: 'https://ssmarriagelawn.in/images/ss-marriage-lawn-basti-journal-outstation-rooms-og.jpg'
+        ogImage: 'images/ss-marriage-lawn-basti-journal-outstation-rooms-og.jpg'
       },
       {
         slug: 'winter-vs-summer-weddings-basti',
@@ -218,12 +220,13 @@
         coverWidth: 1280,
         coverHeight: 850,
         coverAlt: 'Carpeted pathway through the lawn at night at SS Marriage Lawn, Basti',
-        ogImage: 'https://ssmarriagelawn.in/images/ss-marriage-lawn-basti-journal-season-og.jpg'
+        ogImage: 'images/ss-marriage-lawn-basti-journal-season-og.jpg'
       }
     ],
 
     /* ---------- Shared assets ---------- */
-    ogImage: 'https://ssmarriagelawn.in/images/ss-marriage-lawn-basti-og.jpg',
+    // Shared social image (relative to siteUrl — keeps the domain in one place).
+    ogImage: 'images/ss-marriage-lawn-basti-og.jpg',
     ogImageWidth: 1200,
     ogImageHeight: 630,
     logoBase: 'images/optimized/ss-marriage-lawn-basti-logo',
@@ -234,8 +237,3 @@
     themeColor: '#4a1020'
   };
 });
-
-/* Mark JS as available before first paint so reveal styles apply only when JS runs. */
-if (typeof document !== 'undefined') {
-  document.documentElement.classList.add('js');
-}

@@ -75,11 +75,23 @@ function walk(dir, out = []) {
 const htmlFiles = walk(root);
 const problems = [];
 const checked = new Set();
+const domainUpdates = [];
 
 for (const file of htmlFiles) {
   const rel = relative(root, file).replace(/\\/g, '/');
+  let html = readFileSync(file, 'utf8');
+
+  /* Keep the static canonical / OG / schema URLs on the domain set in
+     site-config.js. If siteUrl changes, those tags are rewritten here so
+     crawlers and social cards see the new domain without running JS. */
+  const canonicalOrigin = (html.match(/<link rel="canonical" href="(https?:\/\/[^\/"]+)/) || [])[1];
+  if (canonicalOrigin && canonicalOrigin !== siteUrl) {
+    html = html.split(canonicalOrigin).join(siteUrl);
+    writeFileSync(file, html, 'utf8');
+    domainUpdates.push(rel);
+  }
+
   if (rel === '404.html' || rel === 'privacy.html') continue; // 404 has noindex; privacy is simple
-  const html = readFileSync(file, 'utf8');
   if (/20XX|Sample image/i.test(html)) problems.push(`${rel}: placeholder text found`);
   if (/meta\s+name=["']robots["']\s+content=["'][^"']*noindex/i.test(html)) {
     problems.push(`${rel}: unexpected noindex`);
@@ -115,5 +127,8 @@ if (problems.length) {
   process.exitCode = 1;
 } else {
   console.log(`sitemap.xml (${pages.length} URLs) and robots.txt written.`);
+  if (domainUpdates.length) {
+    console.log(`Domain updated to ${siteUrl} in ${domainUpdates.length} HTML files: ${domainUpdates.join(', ')}`);
+  }
   console.log(`Checked ${htmlFiles.length} HTML files and ${checked.size} local references — no missing files or placeholders.`);
 }

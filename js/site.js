@@ -28,6 +28,15 @@
   function abs(path) {
     return siteUrl + '/' + String(path || '').replace(/^\/+/, '');
   }
+  /* Accepts a relative path or an absolute URL and returns it on the
+     canonical domain, so blog / social image URLs follow siteUrl. */
+  function toAbsolute(url) {
+    var value = String(url || '');
+    if (/^[a-z][a-z0-9+.-]*:\/\//i.test(value)) {
+      return value.replace(/^[a-z][a-z0-9+.-]*:\/\/[^\/]+/i, siteUrl);
+    }
+    return abs(value);
+  }
   function asset(path) {
     return base + String(path || '').replace(/^\/+/, '');
   }
@@ -121,7 +130,7 @@
           '</div>' +
         '</div>' +
         '<div class="footer-bottom">' +
-          '<span>&copy; <span data-year></span> ' + esc(S.name) + '. All rights reserved.</span>' +
+          '<span>&copy; <span data-year>' + new Date().getFullYear() + '</span> ' + esc(S.name) + '. All rights reserved.</span>' +
           '<span>Marriage lawn &amp; banquet hall &middot; Boknar, Basti, Uttar Pradesh</span>' +
           '<span class="footer-legal"><a href="' + esc(base + 'privacy.html') + '">Privacy policy</a><a href="' + esc(base + 'review.html') + '">Leave a review</a></span>' +
         '</div>' +
@@ -510,21 +519,29 @@
   }
 
   /* ---------------- Reveal ---------------- */
+  /* Keeps one shared observer, so it can be called again after parts of
+     the page (videos, reviews) are rendered later to pick up new cards. */
+  var revealObserver = null;
   function initReveal() {
-    var els = qsa('.reveal');
+    var els = qsa('.reveal:not(.in):not([data-reveal-watched])');
     if (!els.length) return;
     if (reduced || !('IntersectionObserver' in window)) {
       els.forEach(function (el) { el.classList.add('in'); });
       return;
     }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('in');
-        io.unobserve(entry.target);
-      });
-    }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
-    els.forEach(function (el) { io.observe(el); });
+    if (!revealObserver) {
+      revealObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('in');
+          revealObserver.unobserve(entry.target);
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
+    }
+    els.forEach(function (el) {
+      el.setAttribute('data-reveal-watched', '');
+      revealObserver.observe(el);
+    });
   }
 
   /* ---------------- SEO: canonical, structured data ---------------- */
@@ -580,7 +597,7 @@
         alternateName: S.alternateName,
         description: (qs('meta[name="description"]') || {}).content || '',
         url: siteUrl + '/',
-        image: [S.ogImage],
+        image: [toAbsolute(S.ogImage)],
         logo: { '@type': 'ImageObject', url: abs(S.logoBase + '-960.webp'), width: 960, height: 320 },
         telephone: S.phones.map(function (p) { return p.tel; }),
         address: {
@@ -617,7 +634,7 @@
           '@type': 'Article',
           headline: post.title,
           description: post.description,
-          image: [post.ogImage || S.ogImage],
+          image: [toAbsolute(post.ogImage || S.ogImage)],
           datePublished: post.date,
           dateModified: post.modified || post.date,
           inLanguage: 'en-IN',
@@ -631,20 +648,40 @@
     }
   }
 
-  /* ---------------- Boot ---------------- */
+  /* ---------------- Boot ----------------
+     Above-the-fold pieces render immediately. The rest is queued in
+     small idle chunks so the main thread is not blocked by one long
+     task while the page is becoming interactive. */
+  function queue(title, task) {
+    var idle = window.requestIdleCallback || function (cb) { return window.setTimeout(cb, 0); };
+    idle(function () {
+      try { task(); } catch (err) { /* keep the rest of the queue moving */ }
+      next();
+    }, { timeout: 900 });
+  }
+  var queueIndex = 0;
+  var queueTasks = [
+    renderFooter,
+    function () { renderStats(); initCounters(); },
+    renderFacilities,
+    renderReviews,
+    renderJournal,
+    renderVideos,
+    hydrate,
+    initReveal
+  ];
+  function next() {
+    if (queueIndex >= queueTasks.length) return;
+    queue('boot', queueTasks[queueIndex++]);
+  }
+
   renderHeader();
-  renderFooter();
   renderDock();
-  renderStats();
-  renderFacilities();
-  renderReviews();
-  renderJournal();
-  renderVideos();
   hydrate();
   initMenu();
   initScroll();
   setCanonical();
   initSchema();
   initReveal();
-  initCounters();
+  next();
 })();
