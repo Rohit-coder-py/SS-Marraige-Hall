@@ -204,18 +204,17 @@ em{font-style:italic;color:var(--gold-lt)}
 .loader{
   position:fixed;inset:0;z-index:1000;
   display:grid;place-items:center;
-  background:var(--burg-deep);
-  transition:visibility 0s linear 1.5s;
+  transition:visibility 0s linear 1.55s;
 }
 .loader-door{
   position:absolute;top:0;bottom:0;width:50.2%;
-  background:radial-gradient(circle at var(--x) 50%,#4a0c1b,var(--burg) 62%);
+  background:radial-gradient(circle at var(--x) 50%,#591021 0%,#3a0813 48%,var(--burg) 82%);
   transition:transform 1.4s var(--gate);
   z-index:1;
 }
 .loader-door::after{
   content:"";position:absolute;top:0;bottom:0;width:1px;
-  background:linear-gradient(transparent,var(--gold),transparent);
+  background:linear-gradient(transparent 4%,rgba(226,195,137,.85) 50%,transparent 96%);
 }
 .loader-door-l{left:0;--x:100%}
 .loader-door-l::after{right:0}
@@ -223,32 +222,59 @@ em{font-style:italic;color:var(--gold-lt)}
 .loader-door-r::after{left:0}
 .loader-mark{
   position:relative;z-index:2;
-  display:grid;justify-items:center;gap:1rem;
+  display:grid;justify-items:center;gap:1.05rem;
   text-align:center;padding:0 1.5rem;
-  transition:opacity .55s ease,transform 1s var(--ease);
+  transition:opacity .6s ease,transform 1s var(--ease);
 }
-.loader-mark img{
-  width:min(370px,76vw);
-  opacity:0;transform:scale(.92);
-  animation:markIn 1s .15s var(--ease) forwards;
-  filter:drop-shadow(0 0 26px rgba(184,149,97,.35));
+.loader-crest{
+  position:relative;display:grid;place-items:center;
+  width:min(420px,84vw);aspect-ratio:1;
+}
+.loader-crest::before{
+  content:"";position:absolute;inset:17%;border-radius:50%;
+  background:radial-gradient(circle,rgba(226,195,137,.22) 0%,rgba(184,149,97,.09) 44%,transparent 70%);
+  opacity:.4;
+}
+.loader-ornament{
+  position:absolute;inset:0;color:var(--gold-lt);
+  filter:drop-shadow(0 0 12px rgba(226,195,137,.24));
+  opacity:.92;
+}
+.loader-ornament svg{display:block;width:100%;height:100%;overflow:visible}
+.loader-ornament .draw{stroke-dasharray:1;stroke-dashoffset:1}
+.loader-ornament .orn-fade{opacity:0}
+.loader-ornament .orn-spin{transform-box:view-box;transform-origin:50% 50%}
+.loader-crest img{
+  position:relative;z-index:1;
+  width:56%;
+  opacity:0;transform:scale(.9);
+  filter:drop-shadow(0 0 22px rgba(184,149,97,.34));
 }
 .loader-line{
   display:block;height:1px;width:0;
   background:linear-gradient(90deg,transparent,var(--gold-lt),transparent);
-  animation:lineGrow 1.1s .35s var(--ease) forwards;
 }
 .loader-tag{
   font-family:var(--sans);
   font-size:.68rem;letter-spacing:.32em;text-transform:uppercase;
   color:rgba(246,239,228,.68);
-  opacity:0;animation:fadeIn .9s .55s var(--ease) forwards;
+  opacity:0;
 }
+.loader.in .loader-crest::before{animation:crestGlow 3.6s ease-in-out infinite alternate}
+.loader.in .loader-crest img{animation:markIn 1.1s .5s var(--ease) forwards}
+.loader.in .loader-ornament .draw{animation:ornDraw 1.6s var(--ease) forwards;animation-delay:var(--od,0s)}
+.loader.in .loader-ornament .orn-fade{animation:fadeIn .9s var(--ease) forwards;animation-delay:var(--od,1.15s)}
+.loader.in .loader-ornament .orn-spin{animation:ornSpin 80s linear infinite}
+.loader.in .loader-line{animation:lineGrow 1.2s .85s var(--ease) forwards}
+.loader.in .loader-tag{animation:fadeIn 1s 1s var(--ease) forwards}
 @keyframes markIn{to{opacity:1;transform:none}}
+@keyframes ornDraw{to{stroke-dashoffset:0}}
+@keyframes ornSpin{to{transform:rotate(360deg)}}
+@keyframes crestGlow{from{opacity:.35;transform:scale(.9)}to{opacity:1;transform:scale(1.06)}}
 @keyframes lineGrow{to{width:min(300px,64vw)}}
 @keyframes fadeIn{to{opacity:1}}
-.loader.open{visibility:hidden}
-.loader.open .loader-mark{opacity:0;transform:scale(1.1)}
+.loader.open{visibility:hidden;pointer-events:none}
+.loader.open .loader-mark{opacity:0;transform:scale(1.08)}
 .loader.open .loader-door-l{transform:translateX(-101%)}
 .loader.open .loader-door-r{transform:translateX(101%)}
 .loader.done{display:none}
@@ -346,17 +372,27 @@ em{font-style:italic;color:var(--gold-lt)}
   z-index:0;will-change:transform;
 }
 .hero-bg{
-  position:absolute;inset:0;
-  background:url("../images/venue-lawn-carpet-pathway-night.jpg") center 42%/cover no-repeat;
-  transform:scale(1.12);
-  animation:heroZoom 17s var(--ease) forwards;
+  position:absolute;inset:0;overflow:hidden;
+  transform:scale(1.16);
+  transform-origin:50% 54%;
+  will-change:transform;
 }
+.hero-bg picture{display:block;width:100%;height:100%}
+.hero-bg img{
+  display:block;width:100%;height:100%;
+  object-fit:cover;object-position:50% 54%;
+}
+body.is-ready .hero-bg{animation:heroZoom 24s var(--ease) forwards}
 @keyframes heroZoom{to{transform:scale(1.02)}}
+.hero-dust{
+  position:absolute;inset:0;width:100%;height:100%;
+  z-index:2;pointer-events:none;
+}
 .hero-veil{
   position:absolute;inset:0;z-index:1;
   background:
-    radial-gradient(75% 70% at 50% 42%,rgba(43,7,16,.18) 0%,rgba(23,4,10,.58) 62%,rgba(15,2,7,.92) 100%),
-    linear-gradient(180deg,rgba(23,4,10,.72) 0%,rgba(23,4,10,.28) 32%,rgba(23,4,10,.52) 68%,rgba(15,2,7,.96) 100%);
+    radial-gradient(75% 70% at 50% 42%,rgba(43,7,16,.26) 0%,rgba(23,4,10,.6) 62%,rgba(15,2,7,.94) 100%),
+    linear-gradient(180deg,rgba(23,4,10,.74) 0%,rgba(23,4,10,.34) 34%,rgba(23,4,10,.55) 68%,rgba(15,2,7,.97) 100%);
 }
 .hero-frame{
   position:absolute;inset:clamp(12px,2.2vw,26px);
@@ -441,6 +477,20 @@ body.is-ready .hero-fade{opacity:1;transform:none}
   transition-delay:calc(var(--i,0) * 55ms);
 }
 .js [data-split].in .w > span{transform:none}
+
+/* Hero title — character-by-character reveal */
+.hero-title .word{display:inline-block;white-space:nowrap}
+.hero-title .ch{
+  display:inline-block;overflow:hidden;vertical-align:top;
+  padding-bottom:.12em;margin-bottom:-.12em;
+}
+.hero-title .ch > span{
+  display:inline-block;
+  transform:translateY(112%);
+  transition:transform 1.2s var(--ease);
+  transition-delay:calc(var(--c,0) * 22ms + .15s);
+}
+body.is-ready .hero-title .ch > span{transform:none}
 
 /* ---------- Sections ---------- */
 .section{
@@ -1281,6 +1331,9 @@ body.is-ready .hero-fade{opacity:1;transform:none}
 
 @media (max-width:760px){
   .hero{padding-top:calc(var(--nav-h) + 1rem);padding-bottom:4.5rem}
+  .hero-media{top:-8%;bottom:-8%}
+  .hero-bg{transform-origin:50% 50%}
+  .hero-bg img{object-position:50% 50%}
   .hero-title{font-size:clamp(2.55rem,11vw,4.2rem)}
   .hero-foot{flex-wrap:wrap;justify-content:center;text-align:center;gap:.6rem 1.2rem}
   .hero-loc,.hero-rating{width:100%}
@@ -1327,6 +1380,17 @@ body.is-ready .hero-fade{opacity:1;transform:none}
   .about-badge{position:relative;left:auto;bottom:auto;margin-top:1rem;width:max-content}
 }
 
+@media (max-height:620px){
+  .loader-crest{width:min(300px,68vh)}
+  .loader-mark{gap:.65rem}
+}
+
+/* Repeat visits within the same tab and reduced-motion visitors skip the intro */
+.intro-skip .loader{display:none}
+.intro-skip body.is-loading{overflow:auto}
+.intro-skip .hero-fade{opacity:1;transform:none}
+.intro-skip .hero-title .ch > span{transform:none}
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -1339,6 +1403,11 @@ body.is-ready .hero-fade{opacity:1;transform:none}
   }
   .cursor{display:none!important}
   .ribbon-track{animation:none}
-  .hero-bg{animation:none;transform:none}
-  .loader .loader-mark img{opacity:1;transform:none}
+  .hero-bg{animation:none!important;transform:none}
+  .hero-title .ch > span{transform:none}
+  .hero-dust{display:none}
+  .loader-ornament .draw{stroke-dashoffset:0}
+  .loader-ornament .orn-fade{opacity:1}
+  .loader-crest img,.loader-tag{opacity:1;transform:none}
+  .loader-line{width:min(300px,64vw)}
 }

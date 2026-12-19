@@ -56,6 +56,128 @@
     process(root);
   }
 
+  /* ---------------- Split hero title into animated characters ---------------- */
+  function splitChars(root) {
+    var sr = document.createElement('span');
+    sr.className = 'sr-only';
+    sr.textContent = root.textContent.trim().replace(/\s+/g, ' ');
+    root.insertBefore(sr, root.firstChild);
+    var c = 0;
+    function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) {
+              frag.appendChild(document.createTextNode(' '));
+              return;
+            }
+            var word = document.createElement('span');
+            word.className = 'word';
+            word.setAttribute('aria-hidden', 'true');
+            Array.from(part).forEach(function (ch) {
+              var box = document.createElement('span');
+              box.className = 'ch';
+              var inner = document.createElement('span');
+              inner.textContent = ch;
+              inner.style.setProperty('--c', c++);
+              box.appendChild(inner);
+              word.appendChild(box);
+            });
+            frag.appendChild(word);
+          });
+          node.replaceChild(frag, n);
+        } else if (n.nodeType === 1 && !n.classList.contains('sr-only')) {
+          walk(n);
+        }
+      });
+    }
+    walk(root);
+  }
+
+  /* ---------------- Gold dust drifting through the hero ---------------- */
+  function initDust(canvas) {
+    if (!canvas || reduced || !canvas.getContext) return null;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return null;
+    var W = 0, H = 0, parts = [], raf = 0, started = false, inView = true;
+
+    function size() {
+      var dpr = Math.min(2, window.devicePixelRatio || 1);
+      W = canvas.clientWidth || window.innerWidth;
+      H = canvas.clientHeight || window.innerHeight;
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.round(Math.min(64, (W * H) / 24000));
+      parts = [];
+      for (var i = 0; i < n; i++) {
+        parts.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: Math.random() * 1.6 + 0.45,
+          s: Math.random() * 0.32 + 0.08,
+          a: Math.random() * Math.PI * 2,
+          w: Math.random() * 0.018 + 0.004
+        });
+      }
+    }
+
+    function draw() {
+      raf = 0;
+      if (!started || !inView || document.hidden) return;
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < parts.length; i++) {
+        var p = parts[i];
+        p.y -= p.s;
+        p.a += p.w;
+        p.x += Math.sin(p.a) * 0.28;
+        if (p.y < -12) { p.y = H + 12; p.x = Math.random() * W; }
+        if (p.x < -12) p.x = W + 12; else if (p.x > W + 12) p.x = -12;
+        var tw = 0.3 + 0.7 * Math.abs(Math.sin(p.a * 2));
+        var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
+        g.addColorStop(0, 'rgba(240,212,156,' + (0.72 * tw).toFixed(3) + ')');
+        g.addColorStop(1, 'rgba(240,212,156,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      raf = window.requestAnimationFrame(draw);
+    }
+
+    function kick() {
+      if (!started || raf || !inView || document.hidden) return;
+      raf = window.requestAnimationFrame(draw);
+    }
+
+    function stop() {
+      if (raf) { window.cancelAnimationFrame(raf); raf = 0; }
+    }
+
+    size();
+    window.addEventListener('resize', function () {
+      var wasRunning = !!raf;
+      stop();
+      size();
+      if (wasRunning) kick();
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        inView = entries[0].isIntersecting;
+        if (inView) kick(); else stop();
+      }, { threshold: 0.01 }).observe(canvas);
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stop(); else kick();
+    });
+
+    return {
+      start: function () { started = true; kick(); }
+    };
+  }
+
   function init() {
     var body = document.body;
     var loader = document.getElementById('loader');
@@ -63,6 +185,11 @@
 
     /* ---------------- Loader / intro ---------------- */
     document.querySelectorAll('[data-split]').forEach(splitWords);
+    document.querySelectorAll('[data-chars]').forEach(splitChars);
+
+    var dust = initDust(document.getElementById('heroDust'));
+    var introSeen = null;
+    try { introSeen = sessionStorage.getItem('ss-intro-seen'); } catch (e) {}
 
     function openSite() {
       if (opened) return;
@@ -74,6 +201,7 @@
       document.querySelectorAll('.hero [data-split]').forEach(function (el) {
         el.classList.add('in');
       });
+      if (dust) dust.start();
       if (loader) {
         window.setTimeout(function () { loader.classList.add('done'); }, 1550);
       }
@@ -82,26 +210,24 @@
 
     if (!loader) {
       openSite();
+    } else if (reduced || introSeen) {
+      // Repeat visit in this tab, or reduced motion: skip straight to the page.
+      loader.classList.add('done');
+      openSite();
     } else {
-      // (always show the brand splash; reduced-motion users get a static version)
-      var t0 = performance.now();
-      var minDelay = reduced ? 800 : 1250;
-      var tryOpen = function () {
-        if (opened) return;
-        var elapsed = performance.now() - t0;
-        if (elapsed < minDelay) {
-          window.setTimeout(tryOpen, minDelay - elapsed);
-          return;
-        }
-        openSite();
-      };
-      if (document.readyState === 'complete') {
-        window.setTimeout(tryOpen, minDelay);
-      } else {
-        window.addEventListener('load', tryOpen);
-        // never keep visitors waiting on a slow asset
-        window.setTimeout(tryOpen, 2300);
-      }
+      // First visit: the crest ring draws itself in, then the doors part and the hero wakes.
+      window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(function () {
+          if (opened) return;
+          loader.classList.add('in');
+          window.setTimeout(function () {
+            if (opened) return;
+            loader.classList.add('open');
+            try { sessionStorage.setItem('ss-intro-seen', '1'); } catch (e) {}
+            window.setTimeout(openSite, 700);
+          }, 2600);
+        });
+      });
     }
 
     /* ---------------- Header, progress, parallax ---------------- */
