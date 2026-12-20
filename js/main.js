@@ -466,36 +466,6 @@
       });
     }
 
-    /* ---------------- Custom cursor ---------------- */
-    var cursor = document.getElementById('cursor');
-    if (cursor && finePointer && !reduced) {
-      var mx = window.innerWidth / 2, my = window.innerHeight / 2;
-      var cx = mx, cy = my;
-      var cursorLabel = cursor.querySelector('span');
-      document.addEventListener('mousemove', function (e) {
-        mx = e.clientX; my = e.clientY;
-        cursor.style.opacity = '1';
-      }, { passive: true });
-      document.addEventListener('mouseleave', function () { cursor.style.opacity = '0'; });
-      (function loop() {
-        cx += (mx - cx) * 0.18;
-        cy += (my - cy) * 0.18;
-        cursor.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
-        window.requestAnimationFrame(loop);
-      })();
-      var hoverables = document.querySelectorAll('a, button, .tile');
-      hoverables.forEach(function (el) {
-        el.addEventListener('mouseenter', function () {
-          cursor.classList.add('grow');
-          cursorLabel.textContent = el.classList.contains('tile') ? 'View' : '';
-        });
-        el.addEventListener('mouseleave', function () {
-          cursor.classList.remove('grow');
-          cursorLabel.textContent = '';
-        });
-      });
-    }
-
     /* ---------------- Gallery filters ---------------- */
     var filterBtns = document.querySelectorAll('.filter-btn');
     var allTiles = Array.prototype.slice.call(document.querySelectorAll('.tile'));

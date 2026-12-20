@@ -354,33 +354,12 @@ h1,h2,h3,h4,.script,.eyebrow{transition:color 1.4s var(--ease)}
 .loader.open .loader-door-r{transform:translateX(101%)}
 .loader.done{display:none}
 
-/* ---------- Progress & Cursor ---------- */
+/* ---------- Progress ---------- */
 .progress{
   position:fixed;top:0;left:0;height:2px;width:100%;
   background:linear-gradient(90deg,var(--gold),var(--gold-lt),#fff0d2);
   transform:scaleX(0);transform-origin:left;
   z-index:900;pointer-events:none;
-}
-.cursor{
-  position:fixed;top:0;left:0;z-index:850;
-  width:16px;height:16px;margin:-8px 0 0 -8px;
-  border-radius:50%;
-  background:var(--gold-lt);
-  mix-blend-mode:difference;
-  display:none;place-items:center;pointer-events:none;
-  opacity:0;
-  transition:width .4s var(--ease),height .4s var(--ease),margin .4s var(--ease),background .4s,opacity .3s;
-  will-change:transform;
-}
-.cursor span{
-  font-family:var(--sans);font-size:.62rem;font-weight:600;letter-spacing:.08em;
-  text-transform:uppercase;color:var(--burg);
-  opacity:0;transition:opacity .3s;
-}
-.cursor.grow{width:62px;height:62px;margin:-31px 0 0 -31px}
-.cursor.grow span{opacity:1}
-@media (hover:hover) and (pointer:fine){
-  .cursor{display:grid}
 }
 
 /* ---------- Header ---------- */
