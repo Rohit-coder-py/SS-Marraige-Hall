@@ -85,7 +85,10 @@
   }
   </script>
 </head>
-<body class="is-loading">
+<body class="is-loading" data-theme="dark">
+
+<!-- AMBIENT THEME GLOW (follows the scrolling colour journey) -->
+<div class="ambient" aria-hidden="true"><span class="a-burg"></span><span class="a-green"></span><span class="a-gold"></span></div>
 
 <!-- PRELOADER -->
 <div class="loader" id="loader" aria-hidden="true">
@@ -157,7 +160,7 @@
 <main>
 
 <!-- HERO -->
-<section class="hero theme-dark" id="home">
+<section class="hero" id="home" data-theme="dark">
   <div class="hero-media" id="heroMedia">
     <div class="hero-bg" role="img" aria-label="Aerial view at dusk of the illuminated lawn, banquet tents and carpeted walkway at SHIV SHAKTI MARRIAGE LAWN">
       <picture>
@@ -167,20 +170,52 @@
     </div>
   </div>
   <div class="hero-veil"></div>
+  <div class="hero-ornament" id="heroOrnament" aria-hidden="true">
+    <svg viewBox="0 0 600 600" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+      <defs>
+        <path id="ho-petal" d="M300 46 C321 82 323 112 300 142 C277 112 279 82 300 46 Z"/>
+        <path id="ho-lotus" d="M300 118 C326 150 330 190 300 226 C270 190 274 150 300 118 Z"/>
+      </defs>
+      <circle cx="300" cy="300" r="292" stroke-width="1" opacity=".75"/>
+      <circle cx="300" cy="300" r="276" stroke-width="1.4" stroke-dasharray="1 12" opacity=".8"/>
+      <g opacity=".85">
+        <use href="#ho-petal" transform="rotate(0 300 300)"/><use href="#ho-petal" transform="rotate(15 300 300)"/><use href="#ho-petal" transform="rotate(30 300 300)"/><use href="#ho-petal" transform="rotate(45 300 300)"/><use href="#ho-petal" transform="rotate(60 300 300)"/><use href="#ho-petal" transform="rotate(75 300 300)"/><use href="#ho-petal" transform="rotate(90 300 300)"/><use href="#ho-petal" transform="rotate(105 300 300)"/><use href="#ho-petal" transform="rotate(120 300 300)"/><use href="#ho-petal" transform="rotate(135 300 300)"/><use href="#ho-petal" transform="rotate(150 300 300)"/><use href="#ho-petal" transform="rotate(165 300 300)"/><use href="#ho-petal" transform="rotate(180 300 300)"/><use href="#ho-petal" transform="rotate(195 300 300)"/><use href="#ho-petal" transform="rotate(210 300 300)"/><use href="#ho-petal" transform="rotate(225 300 300)"/><use href="#ho-petal" transform="rotate(240 300 300)"/><use href="#ho-petal" transform="rotate(255 300 300)"/><use href="#ho-petal" transform="rotate(270 300 300)"/><use href="#ho-petal" transform="rotate(285 300 300)"/><use href="#ho-petal" transform="rotate(300 300 300)"/><use href="#ho-petal" transform="rotate(315 300 300)"/><use href="#ho-petal" transform="rotate(330 300 300)"/><use href="#ho-petal" transform="rotate(345 300 300)"/>
+      </g>
+      <circle cx="300" cy="300" r="226" stroke-width="1.2"/>
+      <circle cx="300" cy="300" r="212" stroke-width="1" stroke-dasharray="2 9" opacity=".7"/>
+      <g opacity=".9">
+        <use href="#ho-lotus" transform="rotate(0 300 300)"/><use href="#ho-lotus" transform="rotate(30 300 300)"/><use href="#ho-lotus" transform="rotate(60 300 300)"/><use href="#ho-lotus" transform="rotate(90 300 300)"/><use href="#ho-lotus" transform="rotate(120 300 300)"/><use href="#ho-lotus" transform="rotate(150 300 300)"/><use href="#ho-lotus" transform="rotate(180 300 300)"/><use href="#ho-lotus" transform="rotate(210 300 300)"/><use href="#ho-lotus" transform="rotate(240 300 300)"/><use href="#ho-lotus" transform="rotate(270 300 300)"/><use href="#ho-lotus" transform="rotate(300 300 300)"/><use href="#ho-lotus" transform="rotate(330 300 300)"/>
+      </g>
+      <circle cx="300" cy="300" r="152" stroke-width="1.2"/>
+      <circle cx="300" cy="300" r="138" stroke-width=".8" opacity=".65"/>
+      <circle cx="300" cy="300" r="86" stroke-width="1" stroke-dasharray="3 8"/>
+      <path d="M300 190 C328 240 328 300 300 360 C272 300 272 240 300 190 Z" stroke-width="1.2"/>
+      <path d="M190 300 C240 272 300 272 360 300 C300 328 240 328 190 300 Z" stroke-width="1.2"/>
+      <path d="M300 258l26 42-26 42-26-42z" stroke-width="1.2"/>
+      <circle cx="300" cy="300" r="8" fill="currentColor" stroke="none"/>
+      <g fill="currentColor" stroke="none" opacity=".85">
+        <circle cx="300" cy="8" r="3.2"/><circle cx="592" cy="300" r="3.2"/><circle cx="300" cy="592" r="3.2"/><circle cx="8" cy="300" r="3.2"/>
+        <circle cx="506" cy="94" r="2.4"/><circle cx="506" cy="506" r="2.4"/><circle cx="94" cy="506" r="2.4"/><circle cx="94" cy="94" r="2.4"/>
+      </g>
+    </svg>
+  </div>
+  <div class="hero-sweep" aria-hidden="true"></div>
   <canvas class="hero-dust" id="heroDust" aria-hidden="true"></canvas>
   <div class="hero-frame" aria-hidden="true"></div>
 
-  <div class="wrap hero-content">
-    <p class="script hero-script hero-fade" style="--d:.25s">Where every celebration feels royal</p>
-    <h1 class="hero-title" data-chars>Where your <em>forever</em> begins in grandeur.</h1>
-    <p class="hero-lead hero-fade" style="--d:.75s">A sprawling open lawn, a grand banquet hall and rooms for your family &mdash; SHIV SHAKTI MARRIAGE LAWN, Basti, brings every detail of your celebration together under one devoted team.</p>
-    <div class="hero-btns hero-fade" style="--d:.9s">
-      <a href="#venue" class="btn btn-gold magnetic"><span>Explore the Venue</span></a>
-      <a href="#contact" class="btn btn-ghost magnetic"><span>Plan Your Celebration</span></a>
+  <div class="wrap hero-inner">
+    <p class="script hero-script hero-fade" style="--d:.15s">Where every celebration feels royal</p>
+    <h1 class="hero-title" data-chars><span class="line">Where your <em>forever</em></span><span class="line"><em>begins in grandeur.</em></span></h1>
+    <div class="hero-foot hero-fade" style="--d:.85s">
+      <p class="hero-lead">A sprawling open lawn, a grand banquet hall and rooms for your family &mdash; SHIV SHAKTI MARRIAGE LAWN, Basti, brings every detail of your celebration together under one devoted team.</p>
+      <div class="hero-btns">
+        <a href="#venue" class="btn btn-gold magnetic"><span>Explore the Venue</span></a>
+        <a href="#contact" class="btn btn-ghost magnetic"><span>Plan Your Celebration</span></a>
+      </div>
     </div>
   </div>
 
-  <div class="wrap hero-foot hero-fade" style="--d:1.05s">
+  <div class="wrap hero-meta hero-fade" style="--d:1.05s">
     <span class="hero-loc">Boknar &middot; Basti &middot; Uttar Pradesh</span>
     <a href="#about" class="scroll-cue" aria-label="Scroll to discover">
       <span class="scroll-line"></span>
@@ -191,7 +226,7 @@
 </section>
 
 <!-- STATS -->
-<section class="stats theme-dark" aria-label="Venue highlights">
+<section class="stats" data-theme="dark" aria-label="Venue highlights">
   <div class="wrap stats-grid">
     <div class="stat reveal"><b><span data-count="1500">1500</span></b><span class="stat-label">Guest Capacity</span></div>
     <div class="stat reveal" style="--delay:.12s"><b><span data-count="2">2</span></b><span class="stat-label">Grand spaces, indoors &amp; open air</span></div>
@@ -200,7 +235,7 @@
 </section>
 
 <!-- ABOUT -->
-<section class="section about theme-light" id="about">
+<section class="section about" id="about" data-theme="light">
   <div class="wrap grid-2 split">
     <div class="split-copy reveal reveal-left">
       <p class="eyebrow">Our Story</p>
@@ -237,7 +272,7 @@
 </div>
 
 <!-- VENUE -->
-<section class="section venue theme-wine" id="venue">
+<section class="section venue" id="venue" data-theme="wine">
   <div class="wrap">
     <div class="section-head center reveal">
       <p class="eyebrow">The Venue</p>
@@ -285,7 +320,7 @@
 </section>
 
 <!-- SERVICES -->
-<section class="section services theme-parch" id="services">
+<section class="section services" id="services" data-theme="green">
   <div class="wrap">
     <div class="section-head center reveal">
       <p class="eyebrow">What We Look After</p>
@@ -338,7 +373,7 @@
 </section>
 
 <!-- CELEBRATIONS (long, cinematic) -->
-<section class="section celebrations theme-dark" id="celebrations">
+<section class="section celebrations" id="celebrations" data-theme="dark">
   <div class="wrap">
     <div class="celebrations-intro center reveal">
       <p class="eyebrow">Plan It Your Way</p>
@@ -443,7 +478,7 @@
 </section>
 
 <!-- GALLERY -->
-<section class="section gallery theme-light" id="gallery">
+<section class="section gallery" id="gallery" data-theme="light">
   <div class="wrap">
     <div class="section-head center reveal">
       <p class="eyebrow">Gallery</p>
@@ -481,7 +516,7 @@
 </section>
 
 <!-- VIDEO CLIPS / A SHORT LOOK AROUND -->
-<section class="section videos theme-parch" id="videos" aria-labelledby="videosTitle">
+<section class="section videos" id="videos" data-theme="parch" aria-labelledby="videosTitle">
   <div class="wrap">
     <div class="section-head center reveal">
       <p class="eyebrow">A short look around</p>
@@ -525,7 +560,7 @@
 </section>
 
 <!-- TESTIMONIAL -->
-<section class="section testimonial theme-wine" aria-label="What families say on Google">
+<section class="section testimonial" id="testimonial" data-theme="green" aria-label="What families say on Google">
   <div class="wrap">
     <div class="center reveal">
       <h2 class="sr-only">Kind words from families on Google</h2>
@@ -576,7 +611,7 @@
 </section>
 
 <!-- CONTACT / ENQUIRY -->
-<section class="section contact-page theme-parch" id="contact" aria-labelledby="reachTitle">
+<section class="section contact-page" id="contact" data-theme="parch" aria-labelledby="reachTitle">
   <div class="wrap contact-page-grid">
 
     <div class="contact-page-info">
@@ -622,8 +657,11 @@
       </div>
 
       <div class="reach-map reveal reveal-left" style="--delay:.14s">
-        <iframe title="Google Map showing SHIV SHAKTI MARRIAGE LAWN, Boknar, Basti" src="https://maps.google.com/maps?q=SHIV%20SHAKTI%20MARRIAGE%20LAWN%2C%20Basti&amp;cid=13904973398635516889&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div class="map-oval">
+          <iframe title="Google Map showing SHIV SHAKTI MARRIAGE LAWN, Boknar, Basti" src="https://maps.google.com/maps?q=26.7087404%2C82.8255674&amp;z=17&amp;hl=en&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
       </div>
+      <p class="map-note">Map data &copy; <a href="https://maps.app.goo.gl/uG757TCaVBgp1kgr9" target="_blank" rel="noopener">Google</a></p>
       <div class="reach-map-cta reveal reveal-left" style="--delay:.2s">
         <a class="btn btn-wine magnetic" href="https://maps.app.goo.gl/uG757TCaVBgp1kgr9" target="_blank" rel="noopener"><span>Get directions &#8599;</span></a>
       </div>
@@ -699,7 +737,7 @@
 </main>
 
 <!-- FOOTER -->
-<footer class="footer">
+<footer class="footer" data-theme="dark">
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-brand">
