@@ -1595,26 +1595,3 @@ body[data-theme] .section p{transition:color 1.4s var(--ease)}
 .intro-skip .hero-fade{opacity:1;transform:none}
 .intro-skip .hero-title .ch > span{transform:none}
 
-/* ---------- Reduced motion ---------- */
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{
-    animation-duration:.001ms!important;
-    animation-delay:0s!important;
-    animation-iteration-count:1!important;
-    transition-duration:.001ms!important;
-    transition-delay:0s!important;
-  }
-  .cursor{display:none!important}
-  .ribbon-track{animation:none}
-  .hero-bg{animation:none!important;transform:scale(1.06)}
-  .hero-sweep{display:none}
-  .hero-ornament,.hero-ornament svg{animation:none!important;opacity:.34!important}
-  .ambient span{animation:none!important}
-  .hero-title .ch > span{transform:none}
-  .hero-dust{display:none}
-  .loader-ornament .draw{stroke-dashoffset:0}
-  .loader-ornament .orn-fade{opacity:1}
-  .loader-crest img,.loader-tag{opacity:1;transform:none}
-  .loader-line{width:min(300px,64vw)}
-}

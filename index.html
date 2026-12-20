@@ -37,7 +37,6 @@
     (function () {
       var skip = false;
       try { skip = !!sessionStorage.getItem('ss-intro-seen'); } catch (e) {}
-      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) skip = true;
       if (skip) document.documentElement.classList.add('intro-skip');
     })();
   </script>

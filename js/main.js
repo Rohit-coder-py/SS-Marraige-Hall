@@ -7,7 +7,9 @@
   'use strict';
 
   var docEl = document.documentElement;
-  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Animations always play, on every screen and regardless of the OS "reduce motion"
+     setting, so the laptop/desktop experience matches mobile. */
+  var reduced = false;
   var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   /* ---------------- Split text into animated words ---------------- */
