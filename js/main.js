@@ -832,30 +832,39 @@
         }
 
         var cLines = [
-          'Hello SHIV SHAKTI MARRIAGE LAWN,',
-          'I would like to enquire about a date for our celebration.',
+          '✨ *SHIV SHAKTI MARRIAGE LAWN* ✨',
+          '_Weddings · Receptions · Celebrations_',
           '',
-          'Name: ' + cName,
-          'Phone: +91 ' + phoneDigits,
-          'Event: ' + cEvent,
-          cDateText ? 'Preferred date: ' + cDateText : 'Preferred date: Not decided yet',
-          cGuests ? 'Approx. guests: ' + cGuests : 'Approx. guests: Not sure yet',
-          cNotes ? 'Notes: ' + cNotes : ''
-        ].filter(function (line) { return line !== ''; });
+          'Hello! I would like to enquire about a date for our celebration. 👑',
+          '',
+          '👑 *ENQUIRY DETAILS*',
+          '━━━━━━━━━━━━━━━━━━━━',
+          '👤 *Name:* ' + cName,
+          '📞 *Phone:* +91 ' + phoneDigits,
+          '💍 *Event:* ' + cEvent,
+          '📅 *Preferred Date:* ' + (cDateText || 'Not decided yet'),
+          '👥 *Approx. Guests:* ' + (cGuests || 'Not sure yet'),
+          cNotes ? '📝 *Notes:* ' + cNotes : null,
+          '━━━━━━━━━━━━━━━━━━━━',
+          '',
+          '_Thank you — we look forward to celebrating with you._'
+        ].filter(function (line) { return line !== null; });
         var cUrl = 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(cLines.join('\n'));
 
         if (cFallback) {
           cFallback.setAttribute('href', cUrl);
           cFallback.hidden = false;
         }
-        if (cStatus) cStatus.textContent = 'Opening WhatsApp with your enquiry. Send the message there and we will reply as soon as we can.';
         if (cSubmit) cSubmit.disabled = false;
 
-        var cWin = window.open(cUrl, '_blank', 'noopener');
+        var cWin = window.open(cUrl, '_blank');
         if (cWin) {
           try { cWin.opener = null; } catch (err) { /* ignore */ }
-        } else if (cStatus) {
-          cStatus.textContent = 'Your browser blocked the WhatsApp window. Tap the link below to open it.';
+        }
+        if (cStatus) {
+          cStatus.textContent = cWin
+            ? 'Opening WhatsApp with your enquiry. Send the message there and we will reply as soon as we can.'
+            : 'Tap the link below to open WhatsApp with your enquiry — then press send.';
         }
       });
     }

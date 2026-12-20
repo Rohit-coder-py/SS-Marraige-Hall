@@ -1,0 +1,11 @@
+# Clean, canonical URLs (301 permanent)
+/index.html          /                 301
+/contact.html        /contact          301
+/review.html         /review           301
+/privacy.html        /privacy          301
+
+# Legacy section links → home page sections
+/about               /#about           301
+/about.html          /#about           301
+/gallery             /#gallery         301
+/gallery.html        /#gallery         301
