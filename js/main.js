@@ -837,7 +837,7 @@
           '',
           '*ENQUIRY DETAILS*',
           '━━━━━━━━━━━━━━━━━━━━',
-          ' *Name:* ' + cName,
+          '*Name:* ' + cName,
           '*Phone:* +91 ' + phoneDigits,
           '*Event:* ' + cEvent,
           '*Preferred Date:* ' + (cDateText || 'Not decided yet'),
