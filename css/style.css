@@ -474,18 +474,16 @@ body.is-ready .hero-bg{animation:heroDrift 34s ease-in-out infinite alternate}
   width:clamp(360px,50vw,760px);aspect-ratio:1;
   color:var(--gold-lt);pointer-events:none;
   transform:translate3d(0,0,0) rotate(var(--scroll-rot,0deg));
-  filter:drop-shadow(0 0 26px rgba(226,195,137,.34));
+  background:radial-gradient(circle,rgba(226,195,137,.08) 0%,rgba(226,195,137,.03) 44%,transparent 70%);
+  border-radius:50%;
   transition:opacity 1.8s var(--ease) .5s;
 }
 .hero-ornament svg{
   display:block;width:100%;height:100%;
-  animation:ornamentSpin 80s linear infinite;
-  will-change:transform;
 }
 .hero-ornament svg circle,.hero-ornament svg path,.hero-ornament svg use{stroke-width:1.5}
 .js .hero-ornament{opacity:0}
 body.is-ready .hero-ornament{opacity:.5}
-@keyframes ornamentSpin{to{transform:rotate(360deg)}}
 .hero-frame{
   position:absolute;inset:clamp(12px,2.2vw,26px);
   border:1px solid rgba(226,195,137,.2);
