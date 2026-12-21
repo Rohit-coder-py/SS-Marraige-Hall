@@ -79,12 +79,11 @@ body{
   overflow-x:hidden;
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
-  transition:background-color 1.5s var(--ease),color 1.5s var(--ease);
 }
 /* Paper grain over everything, very faint */
 body::after{
   content:"";position:fixed;inset:0;z-index:2;pointer-events:none;
-  opacity:.045;mix-blend-mode:overlay;
+  opacity:.03;mix-blend-mode:normal;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 main{position:relative;z-index:1}
@@ -156,43 +155,15 @@ body[data-theme="parch"]{
   --line:rgba(87,14,32,.16);--glow:rgba(166,76,67,.12);
 }
 
-/* Soft drifting colour aura behind the transparent sections */
+/* Soft colour aura behind the transparent sections (static gradients: no blur filter, no blend mode) */
 .ambient{
   position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
-  background:var(--bg);transition:background-color 1.5s var(--ease);
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(58vmax 58vmax at 6% 4%,rgba(164,38,68,.2),transparent 68%),
+    radial-gradient(56vmax 56vmax at 94% 100%,rgba(226,195,137,.15),transparent 70%);
+  transition:background-color .5s var(--ease);
 }
-.ambient span{
-  position:absolute;border-radius:50%;opacity:0;filter:blur(80px);
-  mix-blend-mode:screen;will-change:opacity,transform;
-  transition:opacity 1.9s var(--ease);
-}
-.ambient .a-burg{
-  width:72vmax;height:72vmax;left:-20vmax;top:-18vmax;
-  background:radial-gradient(circle,rgba(164,38,68,.78),rgba(112,20,42,.36) 46%,transparent 70%);
-  animation:ambDriftA 22s ease-in-out infinite alternate;
-}
-.ambient .a-green{
-  width:66vmax;height:66vmax;right:-18vmax;bottom:-22vmax;
-  background:radial-gradient(circle,rgba(52,132,102,.68),rgba(30,92,72,.32) 48%,transparent 72%);
-  animation:ambDriftB 26s ease-in-out infinite alternate;
-}
-.ambient .a-gold{
-  width:60vmax;height:60vmax;left:32%;bottom:-26vmax;
-  background:radial-gradient(circle,rgba(232,200,140,.42),rgba(212,181,170,.18) 50%,transparent 72%);
-  animation:ambDriftC 30s ease-in-out infinite alternate;
-}
-body[data-theme="dark"] .a-burg{opacity:.9}
-body[data-theme="wine"] .a-burg{opacity:1}
-body[data-theme="wine"] .a-gold{opacity:.32}
-body[data-theme="green"] .a-green{opacity:1}
-body[data-theme="green"] .a-gold{opacity:.24}
-body[data-theme="light"] .a-gold{opacity:.55}
-body[data-theme="light"] .a-burg{opacity:.2}
-body[data-theme="parch"] .a-gold{opacity:.5}
-body[data-theme="parch"] .a-burg{opacity:.16}
-@keyframes ambDriftA{from{transform:translate3d(-4%,-3%,0) scale(1)}to{transform:translate3d(6%,5%,0) scale(1.14)}}
-@keyframes ambDriftB{from{transform:translate3d(4%,3%,0) scale(1.05)}to{transform:translate3d(-6%,-5%,0) scale(.94)}}
-@keyframes ambDriftC{from{transform:translate3d(-5%,2%,0) scale(.96)}to{transform:translate3d(5%,-4%,0) scale(1.1)}}
 
 /* ---------- Typography ---------- */
 h1,h2,h3,h4,.serif{
@@ -207,7 +178,7 @@ h3{font-size:clamp(1.6rem,2.6vw,2.1rem)}
 em{font-style:italic;color:var(--gold-lt)}
 .theme-light em,.theme-parch em,
 body[data-theme="light"] em,body[data-theme="parch"] em{color:var(--wine)}
-h1,h2,h3,h4,.script,.eyebrow{transition:color 1.4s var(--ease)}
+h1,h2,h3,h4,.script,.eyebrow,em{transition:color .22s var(--ease)}
 
 .script{
   font-family:var(--script);
@@ -633,18 +604,17 @@ body.is-ready .hero-title .ch > span{transform:none}
   position:relative;
   padding:clamp(4.5rem,9vw,8rem) 0;
   background:var(--bg);color:var(--fg);
-  transition:background-color 1.5s var(--ease),color 1.5s var(--ease);
   overflow-x:clip;
 }
-.section p,.section li,.section cite{transition:color 1.4s var(--ease)}
+.section p,.section li,.section cite{transition:color .22s var(--ease)}
 /* On the homepage the body's colour flows behind every section */
 body[data-theme] .section{background:transparent}
 body[data-theme] .venue,
 body[data-theme] .celebrations,
 body[data-theme] .testimonial,
 body[data-theme] .stats{background:transparent}
-body[data-theme] .section p{transition:color 1.4s var(--ease)}
-.lead{transition:color 1.4s var(--ease)}
+body[data-theme] .section p{transition:color .22s var(--ease)}
+.lead{transition:color .22s var(--ease)}
 .section-head{max-width:720px;margin:0 auto 3.4rem}
 .section-head .script{margin-top:.5rem}
 .section-head h2{margin-top:.35rem}
