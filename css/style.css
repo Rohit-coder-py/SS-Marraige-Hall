@@ -1677,6 +1677,7 @@ body[data-theme] .section p{transition:color 1.4s var(--ease)}
   .faq-item summary{gap:.7rem;padding:1.05rem .1rem;font-size:1.1rem}
   .faq-num{min-width:1.35rem;font-size:.6rem;margin-top:.36rem}
   .faq-icon{width:20px;height:20px}
+  .faq-help{max-width:none}
   .faq-a{padding:0 calc(.1rem + 20px + .7rem) 1.15rem calc(1.35rem + .7rem + .1rem)}
   .faq-a p{font-size:.92rem}
 }
