@@ -1289,7 +1289,7 @@ body[data-theme] .section p{transition:color .22s var(--ease)}
   display:flex;justify-content:center;align-items:center;flex-wrap:wrap;
   gap:.3rem .5rem;padding:0 0 1.5rem;
   font-size:.72rem;letter-spacing:.03em;text-align:center;
-  color:rgba(246,239,228,.42);
+  color:rgba(246,239,228,.55);
 }
 .footer-credit a{
   color:rgba(226,195,137,.75);
