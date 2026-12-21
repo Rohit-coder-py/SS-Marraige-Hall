@@ -1279,12 +1279,26 @@ body[data-theme] .section p{transition:color .22s var(--ease)}
 .footer a:hover{color:var(--gold-lt)}
 .footer-bottom{
   border-top:1px solid rgba(226,195,137,.14);
-  padding:1.2rem 0 1.5rem;
+  padding:1.2rem 0 .9rem;
   font-size:.78rem;
   display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem 1.5rem;
   color:rgba(246,239,228,.55);
 }
 .footer-bottom a{color:var(--gold-lt)}
+.footer-credit{
+  display:flex;justify-content:center;align-items:center;flex-wrap:wrap;
+  gap:.3rem .5rem;padding:0 0 1.5rem;
+  font-size:.72rem;letter-spacing:.03em;text-align:center;
+  color:rgba(246,239,228,.42);
+}
+.footer-credit a{
+  color:rgba(226,195,137,.75);
+  border-bottom:1px solid rgba(226,195,137,.2);
+  padding-bottom:1px;
+  transition:color .3s,border-color .3s;
+}
+.footer-credit a:hover{color:var(--gold-lt);border-color:rgba(226,195,137,.55)}
+.footer-credit .sep{opacity:.45}
 
 /* ---------- Floating dock ---------- */
 .floating{

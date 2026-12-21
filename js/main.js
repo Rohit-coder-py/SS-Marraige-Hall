@@ -241,6 +241,7 @@
     var heroOrnament = document.getElementById('heroOrnament');
     var heroSection = document.getElementById('home');
     var floatingDock = document.querySelector('.floating');
+    var footerSection = document.querySelector('.footer');
     var parallaxEls = Array.prototype.slice.call(document.querySelectorAll('[data-parallax]'));
     var scrollQueued = false;
 
@@ -261,9 +262,11 @@
       if (heroOrnament && !reduced && y < window.innerHeight * 1.6) {
         heroOrnament.style.setProperty('--scroll-rot', (y * 0.07).toFixed(2) + 'deg');
       }
-      /* Keep the floating call buttons off the hero content until it scrolls away */
-      if (floatingDock && heroSection) {
-        floatingDock.classList.toggle('is-hidden', y < (heroSection.offsetHeight || window.innerHeight) * 0.72);
+      /* Keep the floating call buttons off the hero content and out of the footer */
+      if (floatingDock) {
+        var overHero = heroSection && y < (heroSection.offsetHeight || window.innerHeight) * 0.72;
+        var overFooter = footerSection && footerSection.getBoundingClientRect().top < (window.innerHeight || 800) - 72;
+        floatingDock.classList.toggle('is-hidden', !!(overHero || overFooter));
       }
 
       if (!reduced) {
