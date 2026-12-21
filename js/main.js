@@ -525,8 +525,8 @@
         var img = tile.querySelector('img');
         lbImg.src = img.getAttribute('src');
         lbImg.alt = img.getAttribute('alt') || '';
-        var small = tile.querySelector('figcaption small');
-        var name = tile.querySelector('figcaption span');
+        var small = tile.querySelector('.tile-cap small');
+        var name = tile.querySelector('.tile-cap span');
         lbCap.textContent = (small ? small.textContent + ' — ' : '') + (name ? name.textContent : '');
       }
       function openLb(tile) {
