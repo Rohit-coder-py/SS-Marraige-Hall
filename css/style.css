@@ -1484,6 +1484,7 @@ body[data-theme] .section p{transition:color 1.4s var(--ease)}
   .nav-links.open a:nth-child(6){transition-delay:.46s}
   .nav-links.open a:nth-child(7){transition-delay:.52s}
   .nav-links.open a:nth-child(8){transition-delay:.58s}
+  .nav-links.open a:nth-child(9){transition-delay:.64s}
   .nav-links a::after{display:none}
   .nav-links .nav-mobile-cta{
     display:inline-flex!important;align-items:center;justify-content:center;
