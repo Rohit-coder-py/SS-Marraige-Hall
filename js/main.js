@@ -697,7 +697,7 @@
           'Preferred date: ' + (v('date') || 'Not sure yet') + '\n' +
           'Approx. guests: ' + (v('guests') || 'Not sure yet') + '\n' +
           'Message: ' + (v('message') || '—');
-        window.open('https://wa.me/919792675001?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+        window.open('https://wa.me/918090952832?text=' + encodeURIComponent(msg), '_blank', 'noopener');
       });
     }
 
@@ -715,7 +715,7 @@
         guests: contactForm.elements['guests'],
         notes: contactForm.elements['notes']
       };
-      var waNumber = '919792675001';
+      var waNumber = '918090952832';
 
       /* Preselect the event type from ?event= links */
       try {
